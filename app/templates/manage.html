@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1>{{kind|title}}</h1><div class="panel table-responsive"><table class="table"><tr>{% for n in names %}<th>{{n|replace('_',' ')}}</th>{% endfor %}<th></th></tr>
+{% for i in items %}<tr class="{{'table-warning' if kind=='resources' and i.quantity<=i.minimum}}">{% for n in names %}<td>{{i|attr(n)}}</td>{% endfor %}<td><a href="/manage/{{kind}}/{{i.id}}">Edit</a></td></tr>{% endfor %}</table></div>
+{% if g.user.role!='operator' %}<form method="post" class="panel row g-2"><input type="hidden" name="csrf" value="{{csrf()}}"><h2>{{'Edit record' if item else 'Add record'}}</h2>
+{% for n in names %}<label class="col-md-4">{{n|replace('_',' ')}}<input class="form-control" name="{{n}}" required value="{{item|attr(n) if item}}"></label>{% endfor %}<button class="btn btn-dark">Save record</button></form>{% endif %}{% endblock %}

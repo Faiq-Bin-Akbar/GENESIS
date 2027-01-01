@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h1>{{r.disaster.title}} <span class="badge {{p.priority}}">{{p.priority}} {{p.score}}/100</span></h1>
+<div class="panel"><p>{{r.description}}</p><p>{{r.location}}: {{r.affected}} affected, {{r.injured}} injured, {{r.trapped}} trapped.</p>
+<h2>Why this priority</h2><p>{{p.classification}}. {{p.explanation}}</p><a href="/reports/{{r.id}}/edit">Edit and re-analyse</a></div>
+<div class="panel"><h2>Recommended teams</h2>{% for points,km,match,t in teams %}<form method="post" action="/reports/{{r.id}}/decide/{{t.id}}" class="mb-2"><input type="hidden" name="csrf" value="{{csrf()}}">
+<b>{{t.name}}</b>: {{km}} km, {{t.personnel}} people, {{'matching capability' if match else 'different capability'}}, rank {{points}}
+{% if g.user.role!='operator' %}<button name="choice" value="approve" class="btn btn-sm btn-success">Approve and assign</button> <button name="choice" value="reject" class="btn btn-sm btn-outline-danger">Reject</button>{% endif %}</form>{% else %}<p>No team is available.</p>{% endfor %}</div>
+<div class="panel"><h2>Nearest hospitals with free beds</h2>{% for km,h in hospitals %}<p>{{h.name}}: {{km}} km, {{h.available_beds}} beds, {{h.contact}}</p>{% endfor %}</div>{% endblock %}

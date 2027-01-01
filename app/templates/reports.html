@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h1>Emergency reports</h1><a class="btn btn-danger mb-3" href="/reports/new">Add report</a>
+<form class="d-flex gap-2 mb-3"><input class="form-control" name="q" value="{{q}}" placeholder="Search title, place or type">
+<select class="form-select w-auto" name="priority"><option value="">All priorities</option>{% for x in ['CRITICAL','HIGH','MEDIUM','LOW'] %}<option {{'selected' if x==pr}}>{{x}}</option>{% endfor %}</select><button class="btn btn-dark">Filter</button></form>
+<div class="table-responsive panel"><table class="table"><tr><th>Incident</th><th>Type</th><th>Location</th><th>Score</th><th>Priority</th><th>Reported</th></tr>
+{% for r,p in rows %}<tr><td><a href="/reports/{{r.id}}">{{r.disaster.title}}</a></td><td>{{p.classification}}</td><td>{{r.location}}</td><td>{{p.score}}</td><td><span class="badge {{p.priority}}">{{p.priority}}</span></td><td>{{r.reported_at.strftime('%d %b %H:%M')}}</td></tr>
+{% else %}<tr><td colspan="6">No matching reports.</td></tr>{% endfor %}</table></div>{% endblock %}

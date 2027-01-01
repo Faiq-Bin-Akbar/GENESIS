@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}<h1>Operations overview</h1>
+<div class="stats">{% for k,v in stats.items() %}<div><strong>{{v}}</strong>{{k}}</div>{% endfor %}</div>
+<div id="map"></div><p class="small">Incidents: red critical, orange high, yellow medium, green low. Blue teams, purple hospitals, teal shelters.</p>
+<div class="row">{% for t in ['Disaster types','Severity','Incidents by day'] %}<div class="col-lg-4"><div class="panel"><h2>{{t}}</h2><canvas id="c{{loop.index0}}"></canvas></div></div>{% endfor %}</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const pins={{pins|tojson}},map=L.map('map').setView([33.6,73.05],11);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);
+pins.forEach(([a,b,c,text])=>{const n=document.createElement('span');n.textContent=text;L.circleMarker([a,b],{color:c,radius:9,fillOpacity:.8}).bindPopup(n).addTo(map)});
+{{charts|tojson}}.forEach((d,i)=>new Chart(document.getElementById('c'+i),{type:i==2?'line':'bar',data:{labels:Object.keys(d),datasets:[{label:'Incidents',data:Object.values(d),backgroundColor:'#1f4e5f'}]}}));
+</script>{% endblock %}
